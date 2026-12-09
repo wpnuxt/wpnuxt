@@ -1,0 +1,12 @@
+# Detail fragment: spreads the list fragment and only declares the extra
+# fields the single-event page needs. Nested selections (eventCategories)
+# merge with the ones from ...Event.
+fragment EventFull on Event {
+  ...Event
+  modified
+  eventCategories {
+    nodes {
+      count
+    }
+  }
+}

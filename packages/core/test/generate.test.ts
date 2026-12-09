@@ -4,6 +4,7 @@ import { OperationTypeNode } from 'graphql'
 import type { WPNuxtContext } from '../src/types/queries'
 import { prepareContext } from '../src/generate'
 import { initLogger } from '../src/utils/index'
+import { parseDoc } from '../src/utils/useParser'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
@@ -206,6 +207,33 @@ describe('generate', () => {
       expect(declarations).toContain('NonNullable<GeneralSettingsRootQuery>[\'generalSettings\']')
       expect(declarations).toContain('GeneralSettingsRootQuery')
       expect(declarations).not.toContain(': any')
+    })
+
+    // Issue #247: a detail fragment that spreads the list fragment
+    // (`fragment EventFull on Event { ...Event content }`) is typed by its own
+    // fragment type, which nuxt-graphql-middleware generates including the
+    // spread fields. The list fragment type must not leak into the composable.
+    it('should type a query using a composed detail fragment by that fragment', async () => {
+      const fns = await parseDoc(`
+        fragment Event on Event { title }
+        fragment EventFull on Event {
+          ...Event
+          content
+        }
+        query Events { events { nodes { ...Event } } }
+        query EventBySlug($slug: ID!) {
+          event(id: $slug, idType: SLUG) { ...EventFull }
+        }
+      `)
+      const ctx: WPNuxtContext = { fns, fnImports: [], composablesPrefix: 'use' }
+
+      await prepareContext(ctx)
+
+      const declarations = ctx.generateDeclarations!()
+      expect(declarations).toContain('useEvents: (params?: MaybeRefOrGetter<EventsQueryVariables>, options?: WPContentOptions) => WPContentResult<WithImagePath<EventFragment>[]>')
+      expect(declarations).toContain('useEventBySlug: (params?: MaybeRefOrGetter<EventBySlugQueryVariables>, options?: WPContentOptions) => WPContentResult<WithImagePath<EventFullFragment>>')
+      expect(ctx.referencedTypes).toEqual(expect.arrayContaining(['EventFragment', 'EventFullFragment']))
+      expect(ctx.generateImports!()).toContain('useEventBySlug = (params, options) => useWPContent(\'EventBySlug\', [\'event\']')
     })
   })
 })
