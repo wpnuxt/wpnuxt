@@ -15,7 +15,7 @@ strictPeerDependencies: false
 
 # Moved from the package.json "pnpm" field, which pnpm 10 no longer reads
 overrides:
-  # Follow whatever nuxt-graphql-middleware peers on: 5.5.1 wants graphql ^16.14.2 and its
+  # Follow whatever nuxt-graphql-middleware peers on: 5.5.2 wants graphql ^16.14.2 and its
   # graphql-typescript-deluxe hard-deps ^16.12.0. graphql 17 loads a second instance, every
   # instanceof check fails, and type gen dies with a misleading "Cannot build selection set
   # for type: X". Re-check this pin whenever nuxt-graphql-middleware is updated.
