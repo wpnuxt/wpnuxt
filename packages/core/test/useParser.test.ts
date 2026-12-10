@@ -252,5 +252,33 @@ describe('useParser', () => {
       // Fragment definitions are filtered out, so result should be empty
       expect(result).toHaveLength(0)
     })
+
+    // Issue #247: a detail fragment spreads the list fragment and only adds
+    // the delta. The query must resolve to the detail fragment alone, so the
+    // composable is typed as EventFullFragment (which includes Event's fields).
+    it('should type a query by its composed detail fragment, not the fragments it spreads', async () => {
+      const doc = `
+        fragment Event on Event {
+          title
+          eventDetails { eventStartDatetime }
+        }
+        fragment EventFull on Event {
+          ...Event
+          content
+          eventDetails { eventLocation }
+        }
+        query EventBySlug($slug: ID!) {
+          event(id: $slug, idType: SLUG) {
+            ...EventFull
+          }
+        }
+      `
+      const result = await parseDoc(doc)
+      expect(result).toHaveLength(1)
+      expect(result[0]?.name).toBe('EventBySlug')
+      expect(result[0]?.nodes).toEqual(['event'])
+      expect(result[0]?.fragments).toEqual(['EventFull'])
+      expect(result[0]?.hasInlineFields).toBeFalsy()
+    })
   })
 })

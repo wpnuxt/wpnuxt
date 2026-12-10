@@ -96,12 +96,19 @@ const status = computed(() => unwrapScalar(event.value?.eventDetails?.eventStatu
                   <UBadge
                     v-for="cat in event.eventCategories.nodes"
                     :key="cat.slug"
-                    :label="cat.name"
+                    :label="cat.count ? `${cat.name} (${cat.count})` : cat.name"
                     variant="subtle"
                     size="xs"
                   />
                 </div>
               </div>
+
+              <p
+                v-if="event.modified"
+                class="text-xs text-muted"
+              >
+                Last updated {{ event.modified }}
+              </p>
 
               <UButton
                 label="← Back to Events"
