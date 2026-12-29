@@ -11,12 +11,13 @@ on:
       wp_version:
         description: 'WordPress version'
         required: false
-        default: '7.1'
+        default: '7.2'
         type: choice
         options:
           - '6.9'
           - '7.0'
           - '7.1'
+          - '7.2'
           - 'beta'
       nuxt_version:
         description: 'Nuxt version'
@@ -48,11 +49,12 @@ jobs:
   matrix:
     runs-on: ubuntu-latest
     name: WP ${{ matrix.wp_version }} + Nuxt ${{ matrix.nuxt_version }}
+    timeout-minutes: 15
     if: inputs.run_all
     strategy:
       fail-fast: false
       matrix:
-        wp_version: ['6.9', '7.0', '7.1', 'beta']
+        wp_version: ['6.9', '7.0', '7.1', '7.2', 'beta']
         nuxt_version: ['4.4', '4.7', 'srcdir']
 
     steps:
@@ -72,6 +74,7 @@ jobs:
   single:
     runs-on: ubuntu-latest
     name: Single combination (manual)
+    timeout-minutes: 15
     if: (!inputs.run_all) && inputs.wp_version != ''
     needs: []
 
