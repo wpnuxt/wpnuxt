@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.0.1](https://github.com/wpnuxt/wpnuxt/compare/v3.0.0...v3.0.1) (2026-12-29)
+
+### Bug Fixes
+
+* dedupe @nuxt/icon so the demo build starts again ([1a2e024](https://github.com/wpnuxt/wpnuxt/commit/1a2e024d068ade91514635764b85e917600c14a1))
+* restore Plausible tracking on demo.wpnuxt.com ([d2b1c86](https://github.com/wpnuxt/wpnuxt/commit/d2b1c86710598bd27d5b80d6ac0737043ebde81d))
+
+### Maintenance
+
+* **deps:** sync e2e lockfile with @wpnuxt/core dependencies ([4bcfe46](https://github.com/wpnuxt/wpnuxt/commit/4bcfe46a3c9b95974a13bcc1c352d3de26a66ae3))
+* **deps:** update dependencies and refresh WordPress schemas ([dbdacee](https://github.com/wpnuxt/wpnuxt/commit/dbdaceee7a86e8fb453570e5364166d19d890f66))
+* update pnpm to version 12.28.0 and bump @wpnuxt/core to version 3.0.0 in .nuxtrc files ([de565be](https://github.com/wpnuxt/wpnuxt/commit/de565be53e1e8265012ee3738336fcd844b5a69a))
+
 ## [3.0.0](https://github.com/wpnuxt/wpnuxt/compare/v2.5.0...v3.0.0) (2026-11-28)
 
 ### ⚠ BREAKING CHANGES
