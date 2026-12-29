@@ -35,7 +35,7 @@ pnpm run lint                  # Run ESLint
 ```bash
 pnpm run prepack               # Build the module for distribution
 pnpm run release               # On main: bump, changelog, check, commit on chore/release-v<version>, push and open a PR
-pnpm run release:publish       # On main after that PR is merged: tag, draft GitHub release, publish to npm
+pnpm run release:publish       # On main after that PR is merged: tag, publish to npm, create the GitHub release
 ```
 
 ## Architecture

@@ -14,5 +14,6 @@ notes=$(awk -v heading="## [$version]" 'index($0, heading) == 1 { found = 1; nex
 
 git tag "$tag"
 git push origin "$tag"
-gh release create "$tag" --draft --title "$tag" --notes "$notes"
 pnpm publish -r --access public --no-git-checks
+# Last, so a release is only announced once its packages are on npm
+gh release create "$tag" --verify-tag --latest --title "$tag" --notes "$notes"
