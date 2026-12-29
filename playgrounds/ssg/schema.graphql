@@ -995,6 +995,55 @@ type CommentAuthor implements Commenter & DatabaseIdentifier & Node {
 }
 
 """
+A paginated collection of CommentAuthor Nodes, Supports cursor-based pagination and filtering to efficiently retrieve sets of CommentAuthor Nodes
+"""
+interface CommentAuthorConnection implements Connection {
+  """
+  A list of edges (relational context) between RootQuery and connected CommentAuthor Nodes
+  """
+  edges: [CommentAuthorConnectionEdge!]!
+
+  """A list of connected CommentAuthor Nodes"""
+  nodes: [CommentAuthor!]!
+
+  """Information about pagination in a connection."""
+  pageInfo: CommentAuthorConnectionPageInfo!
+}
+
+"""
+Represents a connection to a CommentAuthor. Contains both the CommentAuthor Node and metadata about the relationship.
+"""
+interface CommentAuthorConnectionEdge implements Edge {
+  """
+  Opaque reference to the nodes position in the connection. Value can be used with pagination args.
+  """
+  cursor: String
+
+  """The connected CommentAuthor Node"""
+  node: CommentAuthor!
+}
+
+"""
+Pagination metadata specific to &quot;CommentAuthorConnectionEdge&quot; collections. Provides cursors and flags for navigating through sets of &quot;CommentAuthorConnectionEdge&quot; Nodes.
+"""
+interface CommentAuthorConnectionPageInfo implements PageInfo & WPPageInfo {
+  """When paginating forwards, the cursor to continue."""
+  endCursor: String
+
+  """When paginating forwards, are there more items?"""
+  hasNextPage: Boolean!
+
+  """When paginating backwards, are there more items?"""
+  hasPreviousPage: Boolean!
+
+  """Raw schema for page"""
+  seo: SEOPostTypePageInfo
+
+  """When paginating backwards, the cursor to continue."""
+  startCursor: String
+}
+
+"""
 A paginated collection of Comment Nodes, Supports cursor-based pagination and filtering to efficiently retrieve sets of Comment Nodes
 """
 interface CommentConnection implements Connection {
@@ -2428,6 +2477,11 @@ type CoreAccordionAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreAccordionAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;showIcon&quot; field on the &quot;CoreAccordionAttributes&quot; block or block attributes
   """
   showIcon: Boolean!
@@ -2545,6 +2599,11 @@ type CoreAccordionHeadingAttributes implements BlockWithSupportsAnchor {
   openByDefault: Boolean!
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreAccordionHeadingAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;showIcon&quot; field on the &quot;CoreAccordionHeadingAttributes&quot; block or block attributes
   """
   showIcon: Boolean!
@@ -2654,6 +2713,11 @@ type CoreAccordionItemAttributes {
   openByDefault: Boolean!
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreAccordionItemAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreAccordionItemAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -2746,6 +2810,11 @@ type CoreAccordionPanelAttributes {
   The &quot;metadata&quot; field on the &quot;CoreAccordionPanelAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreAccordionPanelAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreAccordionPanelAttributes&quot; block or block attributes
@@ -3069,6 +3138,11 @@ type CoreAvatarAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreAvatarAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;size&quot; field on the &quot;CoreAvatarAttributes&quot; block or block attributes
   """
   size: Float!
@@ -3382,6 +3456,11 @@ type CoreButtonAttributes implements BlockWithSupportsAnchor {
   rel: String
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreButtonAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreButtonAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -3522,6 +3601,11 @@ type CoreButtonsAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreButtonsAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreButtonsAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreButtonsAttributes&quot; block or block attributes
@@ -3733,6 +3817,11 @@ type CoreCategoriesAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreCategoriesAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;showEmpty&quot; field on the &quot;CoreCategoriesAttributes&quot; block or block attributes
   """
   showEmpty: Boolean!
@@ -3875,6 +3964,11 @@ type CoreCodeAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreCodeAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreCodeAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -3980,6 +4074,11 @@ type CoreColumnAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreColumnAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreColumnAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreColumnAttributes&quot; block or block attributes
@@ -4107,6 +4206,11 @@ type CoreColumnsAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreColumnsAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreColumnsAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreColumnsAttributes&quot; block or block attributes
@@ -4905,6 +5009,11 @@ type CoreCommentsPaginationAttributes implements BlockWithSupportsAnchor {
   backgroundColor: String
 
   """
+  The &quot;borderColor&quot; field on the &quot;CoreCommentsPaginationAttributes&quot; block or block attributes
+  """
+  borderColor: String
+
+  """
   The &quot;className&quot; field on the &quot;CoreCommentsPaginationAttributes&quot; block or block attributes
   """
   className: String
@@ -5005,6 +5114,11 @@ type CoreCommentsPaginationNextAttributes implements BlockWithSupportsAnchor {
   The &quot;backgroundColor&quot; field on the &quot;CoreCommentsPaginationNextAttributes&quot; block or block attributes
   """
   backgroundColor: String
+
+  """
+  The &quot;borderColor&quot; field on the &quot;CoreCommentsPaginationNextAttributes&quot; block or block attributes
+  """
+  borderColor: String
 
   """
   The &quot;className&quot; field on the &quot;CoreCommentsPaginationNextAttributes&quot; block or block attributes
@@ -5184,6 +5298,11 @@ type CoreCommentsPaginationPreviousAttributes implements BlockWithSupportsAnchor
   The &quot;backgroundColor&quot; field on the &quot;CoreCommentsPaginationPreviousAttributes&quot; block or block attributes
   """
   backgroundColor: String
+
+  """
+  The &quot;borderColor&quot; field on the &quot;CoreCommentsPaginationPreviousAttributes&quot; block or block attributes
+  """
+  borderColor: String
 
   """
   The &quot;className&quot; field on the &quot;CoreCommentsPaginationPreviousAttributes&quot; block or block attributes
@@ -5530,6 +5649,11 @@ type CoreCoverAttributes implements BlockWithSupportsAnchor {
   poster: String
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreCoverAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;sizeSlug&quot; field on the &quot;CoreCoverAttributes&quot; block or block attributes
   """
   sizeSlug: String
@@ -5665,6 +5789,11 @@ type CoreDetailsAttributes implements BlockWithSupportsAnchor {
   The &quot;placeholder&quot; field on the &quot;CoreDetailsAttributes&quot; block or block attributes
   """
   placeholder: String
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreDetailsAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;showContent&quot; field on the &quot;CoreDetailsAttributes&quot; block or block attributes
@@ -5886,6 +6015,16 @@ type CoreFileAttributes implements BlockWithSupportsAnchor {
   fileName: String
 
   """
+  The &quot;fontFamily&quot; field on the &quot;CoreFileAttributes&quot; block or block attributes
+  """
+  fontFamily: String
+
+  """
+  The &quot;fontSize&quot; field on the &quot;CoreFileAttributes&quot; block or block attributes
+  """
+  fontSize: String
+
+  """
   The &quot;gradient&quot; field on the &quot;CoreFileAttributes&quot; block or block attributes
   """
   gradient: String
@@ -5914,6 +6053,11 @@ type CoreFileAttributes implements BlockWithSupportsAnchor {
   The &quot;previewHeight&quot; field on the &quot;CoreFileAttributes&quot; block or block attributes
   """
   previewHeight: Float!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreFileAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;showDownloadButton&quot; field on the &quot;CoreFileAttributes&quot; block or block attributes
@@ -6016,6 +6160,11 @@ type CoreFootnotesAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreFootnotesAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreFootnotesAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreFootnotesAttributes&quot; block or block attributes
@@ -6234,6 +6383,11 @@ type CoreGalleryAttributes implements BlockWithSupportsAnchor {
   randomOrder: Boolean!
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreGalleryAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;shortCodeTransforms&quot; field on the &quot;CoreGalleryAttributes&quot; block or block attributes
   """
   shortCodeTransforms: [BlockAttributesObject]!
@@ -6391,6 +6545,11 @@ type CoreGroupAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreGroupAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreGroupAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -6523,6 +6682,11 @@ type CoreHeadingAttributes implements BlockWithSupportsAnchor {
   placeholder: String
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreHeadingAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreHeadingAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -6536,6 +6700,11 @@ type CoreHeadingAttributes implements BlockWithSupportsAnchor {
   The &quot;textColor&quot; field on the &quot;CoreHeadingAttributes&quot; block or block attributes
   """
   textColor: String
+
+  """
+  The &quot;textShadow&quot; field on the &quot;CoreHeadingAttributes&quot; block or block attributes
+  """
+  textShadow: String
 }
 
 """A block used for editing the site"""
@@ -6585,6 +6754,11 @@ type CoreHomeLinkAttributes implements BlockWithSupportsAnchor {
   anchor: String
 
   """
+  The &quot;borderColor&quot; field on the &quot;CoreHomeLinkAttributes&quot; block or block attributes
+  """
+  borderColor: String
+
+  """
   The &quot;className&quot; field on the &quot;CoreHomeLinkAttributes&quot; block or block attributes
   """
   className: String
@@ -6623,6 +6797,11 @@ type CoreHomeLinkAttributes implements BlockWithSupportsAnchor {
   The &quot;opensInNewTab&quot; field on the &quot;CoreHomeLinkAttributes&quot; block or block attributes
   """
   opensInNewTab: Boolean!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreHomeLinkAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreHomeLinkAttributes&quot; block or block attributes
@@ -6784,6 +6963,11 @@ type CoreIconAttributes implements BlockWithSupportsAnchor {
   The &quot;rotation&quot; field on the &quot;CoreIconAttributes&quot; block or block attributes
   """
   rotation: Float!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreIconAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreIconAttributes&quot; block or block attributes
@@ -6951,6 +7135,11 @@ type CoreImageAttributes implements BlockWithSupportsAnchor {
   scale: String
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreImageAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;sizeSlug&quot; field on the &quot;CoreImageAttributes&quot; block or block attributes
   """
   sizeSlug: String
@@ -7038,6 +7227,11 @@ type CoreLatestCommentsAttributes implements BlockWithSupportsAnchor {
   backgroundColor: String
 
   """
+  The &quot;borderColor&quot; field on the &quot;CoreLatestCommentsAttributes&quot; block or block attributes
+  """
+  borderColor: String
+
+  """
   The &quot;className&quot; field on the &quot;CoreLatestCommentsAttributes&quot; block or block attributes
   """
   className: String
@@ -7086,6 +7280,11 @@ type CoreLatestCommentsAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreLatestCommentsAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreLatestCommentsAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreLatestCommentsAttributes&quot; block or block attributes
@@ -7275,6 +7474,11 @@ type CoreLatestPostsAttributes implements BlockWithSupportsAnchor {
   selectedAuthor: Float
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreLatestPostsAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreLatestPostsAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -7396,6 +7600,11 @@ type CoreList implements BlockWithSupportsAnchor & EditorBlock & EventEditorBloc
 """Attributes of the CoreList Block Type"""
 type CoreListAttributes implements BlockWithSupportsAnchor {
   """
+  The &quot;align&quot; field on the &quot;CoreListAttributes&quot; block or block attributes
+  """
+  align: String
+
+  """
   The &quot;anchor&quot; field on the &quot;CoreListAttributes&quot; block or block attributes
   """
   anchor: String
@@ -7459,6 +7668,11 @@ type CoreListAttributes implements BlockWithSupportsAnchor {
   The &quot;reversed&quot; field on the &quot;CoreListAttributes&quot; block or block attributes
   """
   reversed: Boolean
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreListAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;start&quot; field on the &quot;CoreListAttributes&quot; block or block attributes
@@ -7583,6 +7797,11 @@ type CoreListItemAttributes implements BlockWithSupportsAnchor {
   placeholder: String
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreListItemAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreListItemAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -7690,6 +7909,11 @@ type CoreLoginoutAttributes implements BlockWithSupportsAnchor {
   redirectToCurrent: Boolean!
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreLoginoutAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreLoginoutAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -7785,6 +8009,11 @@ type CoreMathAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreMathAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreMathAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreMathAttributes&quot; block or block attributes
@@ -7967,6 +8196,11 @@ type CoreMediaTextAttributes implements BlockWithSupportsAnchor {
   The &quot;rel&quot; field on the &quot;CoreMediaTextAttributes&quot; block or block attributes
   """
   rel: String
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreMediaTextAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreMediaTextAttributes&quot; block or block attributes
@@ -8470,6 +8704,11 @@ type CoreNavigationOverlayCloseAttributes {
   backgroundColor: String
 
   """
+  The &quot;borderColor&quot; field on the &quot;CoreNavigationOverlayCloseAttributes&quot; block or block attributes
+  """
+  borderColor: String
+
+  """
   The &quot;className&quot; field on the &quot;CoreNavigationOverlayCloseAttributes&quot; block or block attributes
   """
   className: String
@@ -8498,6 +8737,11 @@ type CoreNavigationOverlayCloseAttributes {
   The &quot;metadata&quot; field on the &quot;CoreNavigationOverlayCloseAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreNavigationOverlayCloseAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreNavigationOverlayCloseAttributes&quot; block or block attributes
@@ -8625,6 +8869,11 @@ type CoreNavigationSubmenuAttributes implements BlockWithSupportsAnchor {
   The &quot;rel&quot; field on the &quot;CoreNavigationSubmenuAttributes&quot; block or block attributes
   """
   rel: String
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreNavigationSubmenuAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreNavigationSubmenuAttributes&quot; block or block attributes
@@ -8786,6 +9035,11 @@ type CorePageListAttributes implements BlockWithSupportsAnchor {
   The &quot;parentPageID&quot; field on the &quot;CorePageListAttributes&quot; block or block attributes
   """
   parentPageID: Int!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CorePageListAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CorePageListAttributes&quot; block or block attributes
@@ -9007,6 +9261,11 @@ type CoreParagraphAttributes implements BlockWithSupportsAnchor {
   placeholder: String
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreParagraphAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreParagraphAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -9020,6 +9279,11 @@ type CoreParagraphAttributes implements BlockWithSupportsAnchor {
   The &quot;textColor&quot; field on the &quot;CoreParagraphAttributes&quot; block or block attributes
   """
   textColor: String
+
+  """
+  The &quot;textShadow&quot; field on the &quot;CoreParagraphAttributes&quot; block or block attributes
+  """
+  textShadow: String
 }
 
 """A block used for editing the site"""
@@ -9181,6 +9445,11 @@ type CorePlaylistAttributes implements BlockWithSupportsAnchor {
   The &quot;order&quot; field on the &quot;CorePlaylistAttributes&quot; block or block attributes
   """
   order: String!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CorePlaylistAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;showArtists&quot; field on the &quot;CorePlaylistAttributes&quot; block or block attributes
@@ -9961,6 +10230,11 @@ type CorePostCommentsFormAttributes implements BlockWithSupportsAnchor {
   className: String
 
   """
+  The &quot;fontFamily&quot; field on the &quot;CorePostCommentsFormAttributes&quot; block or block attributes
+  """
+  fontFamily: String
+
+  """
   The &quot;fontSize&quot; field on the &quot;CorePostCommentsFormAttributes&quot; block or block attributes
   """
   fontSize: String
@@ -10185,6 +10459,11 @@ type CorePostContentAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CorePostContentAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CorePostContentAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -10193,6 +10472,11 @@ type CorePostContentAttributes implements BlockWithSupportsAnchor {
   The &quot;tagName&quot; field on the &quot;CorePostContentAttributes&quot; block or block attributes
   """
   tagName: String!
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CorePostContentAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CorePostContentAttributes&quot; block or block attributes
@@ -10414,6 +10698,11 @@ type CorePostExcerptAttributes implements BlockWithSupportsAnchor {
   moreText: String
 
   """
+  The &quot;shadow&quot; field on the &quot;CorePostExcerptAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;showMoreOnNewLine&quot; field on the &quot;CorePostExcerptAttributes&quot; block or block attributes
   """
   showMoreOnNewLine: Boolean!
@@ -10561,6 +10850,11 @@ type CorePostFeaturedImageAttributes implements BlockWithSupportsAnchor {
   scale: String!
 
   """
+  The &quot;shadow&quot; field on the &quot;CorePostFeaturedImageAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;sizeSlug&quot; field on the &quot;CorePostFeaturedImageAttributes&quot; block or block attributes
   """
   sizeSlug: String
@@ -10638,6 +10932,11 @@ type CorePostNavigationLinkAttributes implements BlockWithSupportsAnchor {
   backgroundColor: String
 
   """
+  The &quot;borderColor&quot; field on the &quot;CorePostNavigationLinkAttributes&quot; block or block attributes
+  """
+  borderColor: String
+
+  """
   The &quot;className&quot; field on the &quot;CorePostNavigationLinkAttributes&quot; block or block attributes
   """
   className: String
@@ -10671,6 +10970,11 @@ type CorePostNavigationLinkAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CorePostNavigationLinkAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CorePostNavigationLinkAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;showTitle&quot; field on the &quot;CorePostNavigationLinkAttributes&quot; block or block attributes
@@ -10798,6 +11102,11 @@ type CorePostTemplateAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CorePostTemplateAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CorePostTemplateAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CorePostTemplateAttributes&quot; block or block attributes
@@ -10933,6 +11242,11 @@ type CorePostTermsAttributes implements BlockWithSupportsAnchor {
   The &quot;separator&quot; field on the &quot;CorePostTermsAttributes&quot; block or block attributes
   """
   separator: String!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CorePostTermsAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CorePostTermsAttributes&quot; block or block attributes
@@ -11114,6 +11428,11 @@ type CorePostTimeToReadAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CorePostTimeToReadAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CorePostTimeToReadAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -11251,6 +11570,11 @@ type CorePostTitleAttributes implements BlockWithSupportsAnchor {
   rel: String!
 
   """
+  The &quot;shadow&quot; field on the &quot;CorePostTitleAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CorePostTitleAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -11358,6 +11682,11 @@ type CorePreformattedAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CorePreformattedAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CorePreformattedAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -11463,6 +11792,11 @@ type CorePullquoteAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CorePullquoteAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CorePullquoteAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CorePullquoteAttributes&quot; block or block attributes
@@ -11644,6 +11978,11 @@ type CoreQueryNoResultsAttributes implements BlockWithSupportsAnchor {
   backgroundColor: String
 
   """
+  The &quot;borderColor&quot; field on the &quot;CoreQueryNoResultsAttributes&quot; block or block attributes
+  """
+  borderColor: String
+
+  """
   The &quot;className&quot; field on the &quot;CoreQueryNoResultsAttributes&quot; block or block attributes
   """
   className: String
@@ -11672,6 +12011,11 @@ type CoreQueryNoResultsAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreQueryNoResultsAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreQueryNoResultsAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreQueryNoResultsAttributes&quot; block or block attributes
@@ -11739,6 +12083,11 @@ type CoreQueryPaginationAttributes implements BlockWithSupportsAnchor {
   The &quot;backgroundColor&quot; field on the &quot;CoreQueryPaginationAttributes&quot; block or block attributes
   """
   backgroundColor: String
+
+  """
+  The &quot;borderColor&quot; field on the &quot;CoreQueryPaginationAttributes&quot; block or block attributes
+  """
+  borderColor: String
 
   """
   The &quot;className&quot; field on the &quot;CoreQueryPaginationAttributes&quot; block or block attributes
@@ -12301,6 +12650,11 @@ type CoreQueryTotalAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreQueryTotalAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreQueryTotalAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -12418,6 +12772,11 @@ type CoreQuoteAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreQuoteAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreQuoteAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -12533,6 +12892,11 @@ type CoreReadMoreAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreReadMoreAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreReadMoreAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreReadMoreAttributes&quot; block or block attributes
@@ -12677,6 +13041,11 @@ type CoreRssAttributes implements BlockWithSupportsAnchor {
   rel: String
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreRssAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreRssAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -12807,6 +13176,11 @@ type CoreSearchAttributes implements BlockWithSupportsAnchor {
   The &quot;query&quot; field on the &quot;CoreSearchAttributes&quot; block or block attributes
   """
   query: BlockAttributesObject!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreSearchAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;showLabel&quot; field on the &quot;CoreSearchAttributes&quot; block or block attributes
@@ -13184,6 +13558,11 @@ type CoreSiteTaglineAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreSiteTaglineAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreSiteTaglineAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -13309,6 +13688,11 @@ type CoreSiteTitleAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreSiteTitleAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreSiteTitleAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreSiteTitleAttributes&quot; block or block attributes
@@ -13535,6 +13919,11 @@ type CoreSocialLinksAttributes implements BlockWithSupportsAnchor {
   openInNewTab: Boolean!
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreSocialLinksAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;showLabels&quot; field on the &quot;CoreSocialLinksAttributes&quot; block or block attributes
   """
   showLabels: Boolean!
@@ -13711,6 +14100,11 @@ type CoreTabListAttributes {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreTabListAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreTabListAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -13788,6 +14182,11 @@ type CoreTabPanelAttributes implements BlockWithSupportsAnchor {
   backgroundColor: String
 
   """
+  The &quot;borderColor&quot; field on the &quot;CoreTabPanelAttributes&quot; block or block attributes
+  """
+  borderColor: String
+
+  """
   The &quot;className&quot; field on the &quot;CoreTabPanelAttributes&quot; block or block attributes
   """
   className: String
@@ -13821,6 +14220,11 @@ type CoreTabPanelAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreTabPanelAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreTabPanelAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreTabPanelAttributes&quot; block or block attributes
@@ -13905,6 +14309,11 @@ type CoreTabPanelsAttributes {
   The &quot;metadata&quot; field on the &quot;CoreTabPanelsAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreTabPanelsAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreTabPanelsAttributes&quot; block or block attributes
@@ -14037,6 +14446,11 @@ type CoreTableAttributes implements BlockWithSupportsAnchor {
   The &quot;style&quot; field on the &quot;CoreTableAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreTableAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreTableAttributes&quot; block or block attributes
@@ -14241,6 +14655,11 @@ type CoreTabsAttributes implements BlockWithSupportsAnchor {
   backgroundColor: String
 
   """
+  The &quot;borderColor&quot; field on the &quot;CoreTabsAttributes&quot; block or block attributes
+  """
+  borderColor: String
+
+  """
   The &quot;className&quot; field on the &quot;CoreTabsAttributes&quot; block or block attributes
   """
   className: String
@@ -14274,6 +14693,11 @@ type CoreTabsAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreTabsAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreTabsAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreTabsAttributes&quot; block or block attributes
@@ -14338,6 +14762,11 @@ type CoreTagCloudAttributes implements BlockWithSupportsAnchor {
   anchor: String
 
   """
+  The &quot;backgroundColor&quot; field on the &quot;CoreTagCloudAttributes&quot; block or block attributes
+  """
+  backgroundColor: String
+
+  """
   The &quot;borderColor&quot; field on the &quot;CoreTagCloudAttributes&quot; block or block attributes
   """
   borderColor: String
@@ -14371,6 +14800,11 @@ type CoreTagCloudAttributes implements BlockWithSupportsAnchor {
   The &quot;numberOfTags&quot; field on the &quot;CoreTagCloudAttributes&quot; block or block attributes
   """
   numberOfTags: Float!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreTagCloudAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;showTagCounts&quot; field on the &quot;CoreTagCloudAttributes&quot; block or block attributes
@@ -14569,9 +15003,19 @@ type CoreTermCountAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreTermCountAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreTermCountAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
+
+  """
+  The &quot;textAlign&quot; field on the &quot;CoreTermCountAttributes&quot; block or block attributes
+  """
+  textAlign: String
 
   """
   The &quot;textColor&quot; field on the &quot;CoreTermCountAttributes&quot; block or block attributes
@@ -14664,6 +15108,11 @@ type CoreTermDescriptionAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreTermDescriptionAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreTermDescriptionAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreTermDescriptionAttributes&quot; block or block attributes
@@ -14788,6 +15237,11 @@ type CoreTermNameAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreTermNameAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreTermNameAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -14898,6 +15352,11 @@ type CoreTermTemplateAttributes implements BlockWithSupportsAnchor {
   The &quot;metadata&quot; field on the &quot;CoreTermTemplateAttributes&quot; block or block attributes
   """
   metadata: BlockAttributesObject
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreTermTemplateAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;style&quot; field on the &quot;CoreTermTemplateAttributes&quot; block or block attributes
@@ -15173,6 +15632,11 @@ type CoreVerseAttributes implements BlockWithSupportsAnchor {
   metadata: BlockAttributesObject
 
   """
+  The &quot;shadow&quot; field on the &quot;CoreVerseAttributes&quot; block or block attributes
+  """
+  shadow: String
+
+  """
   The &quot;style&quot; field on the &quot;CoreVerseAttributes&quot; block or block attributes
   """
   style: BlockAttributesObject
@@ -15308,6 +15772,11 @@ type CoreVideoAttributes implements BlockWithSupportsAnchor {
   The &quot;preload&quot; field on the &quot;CoreVideoAttributes&quot; block or block attributes
   """
   preload: String!
+
+  """
+  The &quot;shadow&quot; field on the &quot;CoreVideoAttributes&quot; block or block attributes
+  """
+  shadow: String
 
   """
   The &quot;src&quot; field on the &quot;CoreVideoAttributes&quot; block or block attributes
@@ -18380,7 +18849,9 @@ type GeneralSettings implements Node {
   """Site title."""
   title: String
 
-  """Site URL."""
+  """
+  The URL where WordPress core files are served. May differ from the public site URL.
+  """
   url: String
 }
 
@@ -24315,6 +24786,9 @@ type ReadingSettings implements Node {
   """The ID of the page that should display the latest posts"""
   pageForPosts: Int
 
+  """The ID of the page that should be displayed as the privacy policy page"""
+  pageForPrivacyPolicy: Int
+
   """The ID of the page that should be displayed on the front page"""
   pageOnFront: Int
 
@@ -24864,6 +25338,45 @@ type RootQuery {
     """Type of unique identifier to fetch a comment by. Default is Global ID"""
     idType: CommentNodeIdTypeEnum
   ): Comment
+
+  """
+  The author of a comment left without a user account. Returns null for comments left by a user, and for comments the viewer can&#039;t see.
+  """
+  commentAuthor(
+    """
+    The comment author's global ID, or with idType DATABASE_ID, the database ID of their comment.
+    """
+    id: ID!
+
+    """
+    Type of unique identifier to fetch a comment author by. Default is Global ID.
+    """
+    idType: CommentNodeIdTypeEnum
+  ): CommentAuthor
+
+  """
+  The authors of comments left without a user account, one per comment, so someone who left several comments appears once for each. Only includes comments the viewer can see.
+  """
+  commentAuthors(
+    """
+    Cursor used along with the "first" argument to reference where in the dataset to get data
+    """
+    after: String
+
+    """
+    Cursor used along with the "last" argument to reference where in the dataset to get data
+    """
+    before: String
+
+    """The number of items to return after the referenced "after" cursor"""
+    first: Int
+
+    """The number of items to return before the referenced "before" cursor"""
+    last: Int
+
+    """Arguments for filtering the connection"""
+    where: RootQueryToCommentAuthorConnectionWhereArgs
+  ): RootQueryToCommentAuthorConnection
 
   """Connection between the RootQuery type and the Comment type"""
   comments(
@@ -25789,6 +26302,165 @@ input RootQueryToCategoryConnectionWhereArgs {
 
   """Whether to prime meta caches for matched terms. Default true."""
   updateTermMetaCache: Boolean
+}
+
+"""Connection between the RootQuery type and the CommentAuthor type"""
+type RootQueryToCommentAuthorConnection implements CommentAuthorConnection & Connection {
+  """Edges for the RootQueryToCommentAuthorConnection connection"""
+  edges: [RootQueryToCommentAuthorConnectionEdge!]!
+
+  """The nodes of the connection, without the edges"""
+  nodes: [CommentAuthor!]!
+
+  """Information about pagination in a connection."""
+  pageInfo: RootQueryToCommentAuthorConnectionPageInfo!
+}
+
+"""An edge in a connection"""
+type RootQueryToCommentAuthorConnectionEdge implements CommentAuthorConnectionEdge & Edge {
+  """A cursor for use in pagination"""
+  cursor: String
+
+  """The item at the end of the edge"""
+  node: CommentAuthor!
+}
+
+"""
+Pagination metadata specific to &quot;RootQueryToCommentAuthorConnection&quot; collections. Provides cursors and flags for navigating through sets of RootQueryToCommentAuthorConnection Nodes.
+"""
+type RootQueryToCommentAuthorConnectionPageInfo implements CommentAuthorConnectionPageInfo & PageInfo & WPPageInfo {
+  """When paginating forwards, the cursor to continue."""
+  endCursor: String
+
+  """When paginating forwards, are there more items?"""
+  hasNextPage: Boolean!
+
+  """When paginating backwards, are there more items?"""
+  hasPreviousPage: Boolean!
+
+  """Raw schema for page"""
+  seo: SEOPostTypePageInfo
+
+  """When paginating backwards, the cursor to continue."""
+  startCursor: String
+}
+
+"""
+Arguments for filtering the RootQueryToCommentAuthorConnection connection
+"""
+input RootQueryToCommentAuthorConnectionWhereArgs {
+  """
+  Comment author email address. Only users who can moderate comments can filter by this; for other users it matches no comments.
+  """
+  authorEmail: String
+
+  """Array of author IDs to include comments for."""
+  authorIn: [ID]
+
+  """Array of author IDs to exclude comments for."""
+  authorNotIn: [ID]
+
+  """Comment author URL."""
+  authorUrl: String
+
+  """Array of comment IDs to include."""
+  commentIn: [ID]
+
+  """
+  Array of IDs of users whose unapproved comments will be returned by the query regardless of status.
+  """
+  commentNotIn: [ID]
+
+  """
+  Include comments of a given type. Notes are only returned to users who can edit them.
+  """
+  commentType: String
+
+  """
+  Include comments from a given array of comment types. Notes are only returned to users who can edit them.
+  """
+  commentTypeIn: [String]
+
+  """Exclude comments from a given array of comment types."""
+  commentTypeNotIn: String
+
+  """Content object author ID to limit results by."""
+  contentAuthor: [ID]
+
+  """Array of author IDs to retrieve comments for."""
+  contentAuthorIn: [ID]
+
+  """Array of author IDs *not* to retrieve comments for."""
+  contentAuthorNotIn: [ID]
+
+  """
+  Limit results to those affiliated with a given content object ID. For users who cannot moderate comments, content they cannot see matches no comments.
+  """
+  contentId: ID
+
+  """
+  Array of content object IDs to include affiliated comments for. For users who cannot moderate comments, content they cannot see is ignored.
+  """
+  contentIdIn: [ID]
+
+  """Array of content object IDs to exclude affiliated comments for."""
+  contentIdNotIn: [ID]
+
+  """Content object name (i.e. slug ) to retrieve affiliated comments for."""
+  contentName: String
+
+  """Content Object parent ID to retrieve affiliated comments for."""
+  contentParent: Int
+
+  """
+  Array of content object statuses to retrieve affiliated comments for. Users who cannot moderate comments can only filter by published statuses: other statuses are ignored, and when none remain no comments are returned.
+  """
+  contentStatus: [PostStatusEnum]
+
+  """
+  Content object type or array of types to retrieve affiliated comments for. Pass 'any' to match any value.
+  """
+  contentType: [ContentTypeEnum]
+
+  """
+  Array of IDs or email addresses of users whose unapproved comments will be returned by the query regardless of $status. Default empty
+  """
+  includeUnapproved: [ID]
+
+  """Karma score to retrieve matching comments for."""
+  karma: Int
+
+  """The cardinality of the order of the connection"""
+  order: OrderEnum
+
+  """
+  Field to order the comments by. Ordering by the author email, the author IP address or the user agent requires permission to moderate comments; for other users, comments are ordered by date instead.
+  """
+  orderby: CommentsConnectionOrderbyEnum
+
+  """Parent ID of comment to retrieve children of."""
+  parent: Int
+
+  """Array of parent IDs of comments to retrieve children for."""
+  parentIn: [ID]
+
+  """Array of parent IDs of comments *not* to retrieve children for."""
+  parentNotIn: [ID]
+
+  """
+  Search term(s) to retrieve matching comments for. For users who cannot moderate comments, only the comment content and the author name and URL are searched.
+  """
+  search: String
+
+  """
+  Comment status to limit results by. Users who cannot moderate comments can only filter by approved comments.
+  """
+  status: String @deprecated(reason: "Deprecated in favor of statusIn which accepts a list of one or more CommentStatusEnum values instead of a string")
+
+  """
+  One or more Comment Statuses to limit results by. Users who cannot moderate comments can only filter by APPROVE: other statuses are ignored, and when none remain no comments are returned.
+  """
+  statusIn: [CommentStatusEnum]
 }
 
 """Connection between the RootQuery type and the Comment type"""
@@ -28672,6 +29344,9 @@ type Settings {
   readingSettingsPageForPosts: Int
 
   """Settings of the integer Settings Group"""
+  readingSettingsPageForPrivacyPolicy: Int
+
+  """Settings of the integer Settings Group"""
   readingSettingsPageOnFront: Int
 
   """Settings of the integer Settings Group"""
@@ -31016,11 +31691,16 @@ input UpdateSettingsInput {
   """Site title."""
   generalSettingsTitle: String
 
-  """Site URL."""
+  """
+  The URL where WordPress core files are served. May differ from the public site URL.
+  """
   generalSettingsUrl: String @deprecated(reason: "The site URL is read-only and cannot be changed through the API.")
 
   """The ID of the page that should display the latest posts"""
   readingSettingsPageForPosts: Int
+
+  """The ID of the page that should be displayed as the privacy policy page"""
+  readingSettingsPageForPrivacyPolicy: Int
 
   """The ID of the page that should be displayed on the front page"""
   readingSettingsPageOnFront: Int
