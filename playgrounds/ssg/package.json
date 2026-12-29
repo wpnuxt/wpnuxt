@@ -11,13 +11,13 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@nuxt/icon": "^2.6.3",
+    "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",
-    "@nuxt/ui": "4.13.1",
+    "@nuxt/ui": "4.13.3",
     "@wpnuxt/core": "workspace:*",
-    "nuxt": "^4.7.0"
+    "nuxt": "^4.7.1"
   },
   "devDependencies": {
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.5"
   }
 }
