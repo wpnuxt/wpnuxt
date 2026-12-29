@@ -21,6 +21,7 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/ui',
     '@nuxtjs/sitemap',
+    '@nuxtjs/plausible',
     'nuxt-easy-lightbox'
   ],
 
@@ -46,6 +47,13 @@ export default defineNuxtConfig({
 
   image: {
     domains: ['wordpress.wpnuxt.com']
+  },
+
+  // Events go through this app's own server (/_plausible/api/event), so ad blockers don't drop them.
+  // No `domain`: it falls back to the browser's hostname, so other deployments don't count as the demo.
+  plausible: {
+    enabled: !IS_DEV,
+    proxy: true
   },
 
   wpNuxt: {

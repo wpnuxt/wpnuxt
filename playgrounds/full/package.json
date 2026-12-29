@@ -29,6 +29,7 @@
     "@iconify-json/lucide": "^1.2.160",
     "@iconify-json/simple-icons": "^1.2.104",
     "@iconify-json/svg-spinners": "^1.2.4",
+    "@nuxtjs/plausible": "^5.0.0",
     "@nuxtjs/sitemap": "^9.2.0",
     "vue-tsc": "^3.3.14"
   }
