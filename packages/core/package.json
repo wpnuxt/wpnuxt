@@ -1,6 +1,6 @@
 {
   "name": "@wpnuxt/core",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Nuxt module for WordPress integration via GraphQL (WPGraphQL)",
   "keywords": [
     "nuxt",
