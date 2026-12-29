@@ -4,6 +4,7 @@
 
 ### Bug Fixes
 
+* declare `h3` as a direct dependency of `@wpnuxt/core` and `@wpnuxt/auth`, so installs no longer rely on hoisting or resolve to an incompatible h3 v2 ([ade5058](https://github.com/wpnuxt/wpnuxt/commit/ade50585f07c8286f6ee5193b8c33f1d53444458))
 * dedupe @nuxt/icon so the demo build starts again ([1a2e024](https://github.com/wpnuxt/wpnuxt/commit/1a2e024d068ade91514635764b85e917600c14a1))
 * restore Plausible tracking on demo.wpnuxt.com ([d2b1c86](https://github.com/wpnuxt/wpnuxt/commit/d2b1c86710598bd27d5b80d6ac0737043ebde81d))
 
